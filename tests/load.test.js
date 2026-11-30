@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 
-import { compareDrops, forecastsFrom, isOutdated, loadBooklet } from "../web/load.js";
+import { compareDrops, forecastsFrom, freePremieresFrom, isOutdated, loadBooklet } from "../web/load.js";
 
 const NOW = new Date("2026-11-05T12:00:00-03:00");
 const BOOKLET_URL = "https://www.sescsp.org.br/wp-content/uploads/2026/10/em-cartaz.pdf";
@@ -28,6 +28,25 @@ describe("forecastsFrom", () => {
 
   test("only covers premieres in the next `days` days", () => {
     assert.deepEqual(titles(forecastsFrom(plays, NOW, 50)), ["Antes", "Depois", "Longe"]);
+  });
+});
+
+describe("freePremieresFrom", () => {
+  const plays = booklet(
+    entry("Depois", "Dia 26/11. GRÁTIS."),
+    entry("Antes B", "Dia 19/11. GRÁTIS."),
+    entry("Antes A", "Dia 19/11. GRÁTIS."),
+    entry("Antes", "Dia 19/11. GRÁTIS.", "BELENZINHO"),
+    entry("Paga", "Dia 19/11. R$70 R$35 R$21"),
+    entry("Longe", "Dia 20/12. GRÁTIS."),
+  );
+
+  test("keeps free premieres in the window, by date, then unit and title", () => {
+    assert.deepEqual(titles(freePremieresFrom(plays, NOW)), ["Antes", "Antes A", "Antes B", "Depois"]);
+  });
+
+  test("only covers premieres in the next `days` days", () => {
+    assert.deepEqual(titles(freePremieresFrom(plays, NOW, 50)).at(-1), "Longe");
   });
 });
 

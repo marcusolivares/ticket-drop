@@ -4,6 +4,7 @@ import { describe, test } from "node:test";
 import {
   BookletError,
   buildEstimates,
+  buildFreePremieres,
   findEdition,
   firstDate,
   isKnownUnit,
@@ -265,5 +266,33 @@ describe("buildEstimates", () => {
     const main = entry({ name: "Outra Peça", when: "De 20/11 a 13/12. R$70 R$35 R$21" });
     const play = entry({ name: "Terceira", when: "De 20/11 a 13/12.", isMain: false });
     assert.equal(build([series, main, play])[1].price_full, null);
+  });
+});
+
+describe("buildFreePremieres", () => {
+  const free = (entries) => buildFreePremieres({ entries, edition: EDITION, bookletUrl: BOOKLET_URL, today: TODAY, end: END });
+
+  test("lists a free play with its premiere", () => {
+    const [play] = free([entry({ name: "Hoje Tem Festa", when: "De 20 a 22/11. Sexta, 15h. GRÁTIS." })]);
+    assert.equal(play.title, "Hoje Tem Festa");
+    assert.equal(play.premiere, "2026-11-20");
+    assert.equal(play.url, `${BOOKLET_URL}#page=28`);
+    assert.equal(play.confirm_url, "https://www.sescsp.org.br/busca/?busca=Hoje%20Tem%20Festa");
+    assert.deepEqual([play.unit, play.unit_slug, play.region], ["Pompeia", "pompeia", "capital"]);
+    assert.equal(play.schedule, "De 20 a 22/11. Sexta, 15h.");
+  });
+
+  test("keeps a play premiering today", () => assert.equal(free([entry({ when: "Dia 4/11. GRÁTIS." })]).length, 1));
+  test("skips paid plays", () => assert.deepEqual(free([entry()]), []));
+  test("skips plays with no price stated", () => assert.deepEqual(free([entry({ when: "De 19/11 a 13/12." })]), []));
+  test("skips running seasons", () => assert.deepEqual(free([entry({ when: "Até 14/11. GRÁTIS." })]), []));
+  test("skips premieres already past", () => assert.deepEqual(free([entry({ when: "Dia 3/11. GRÁTIS." })]), []));
+  test("skips premieres past the window", () => assert.deepEqual(free([entry({ when: "Dia 5/12. GRÁTIS." })]), []));
+  test("skips unknown units", () => assert.deepEqual(free([entry({ place: "UNIDADE NOVA", when: "Dia 20/11. GRÁTIS." })]), []));
+
+  test("a sub-title inherits a free series", () => {
+    const series = entry({ name: "PARA A FAMÍLIA", when: "GRÁTIS." });
+    const play = entry({ name: "Hoje Tem Festa", when: "De 20 a 22/11.", isMain: false });
+    assert.deepEqual(free([series, play]).map((item) => item.title), ["Hoje Tem Festa"]);
   });
 });

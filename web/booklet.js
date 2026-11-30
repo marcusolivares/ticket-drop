@@ -154,12 +154,10 @@ export function scheduleText(schedule) {
 }
 
 /**
- * Return a drop for each ticketed play whose sale is still to come.
- *
- * `moment` and `today` are São Paulo time, and `end` is the last day of the window.
+ * Yield each entry premiering from `today` to `end` at a known unit, with its price
+ * worked out and the fields every play on the page has.
  */
-export function buildEstimates({ entries, edition, bookletUrl, moment, today, end }) {
-  const drops = [];
+function* premieres({ entries, edition, bookletUrl, today, end }) {
   let seriesUnit = null;
   let seriesPrice = null;
   for (const entry of entries) {
@@ -176,13 +174,11 @@ export function buildEstimates({ entries, edition, bookletUrl, moment, today, en
       price = seriesPrice;
     }
 
-    if (premiere === null || price === "free" || premiere < today || premiere > end) continue;
-    const sale = ruleSaleDay(premiere);
-    if (`${sale}T${SALE_TIME}` <= moment) continue;
+    if (premiere === null || premiere < today || premiere > end) continue;
     // The booklet command reports units missing from the fixed list.
     const unit = UNITS_BY_NAME.get(unitKey);
     if (!unit) continue;
-    drops.push({
+    const play = {
       id: `booklet-${unit.slug}-${normalize(entry.title).replaceAll(" ", "-")}`,
       title: entry.title,
       url: `${bookletUrl}#page=${entry.page}`,
@@ -190,13 +186,36 @@ export function buildEstimates({ entries, edition, bookletUrl, moment, today, en
       unit: unit.name,
       unit_slug: unit.slug,
       region: unit.region,
+      schedule: scheduleText(entry.schedule),
+    };
+    yield { play, premiere, price };
+  }
+}
+
+/**
+ * Return a drop for each ticketed play whose sale is still to come.
+ *
+ * `moment` and `today` are São Paulo time, and `end` is the last day of the window.
+ */
+export function buildEstimates({ moment, ...booklet }) {
+  const drops = [];
+  for (const { play, premiere, price } of premieres(booklet)) {
+    if (price === "free") continue;
+    const sale = ruleSaleDay(premiere);
+    if (`${sale}T${SALE_TIME}` <= moment) continue;
+    drops.push({
+      ...play,
       online_sale_start: `${sale}T${SALE_TIME}`,
       price_full: price?.full ?? null,
       price_half: price?.half ?? null,
       price_member: price?.member ?? null,
       price_varies: price?.varies ?? false,
-      schedule: scheduleText(entry.schedule),
     });
   }
   return drops;
+}
+
+/** Return each free play premiering from `today` to `end`, São Paulo time. */
+export function buildFreePremieres(booklet) {
+  return [...premieres(booklet)].filter(({ price }) => price === "free").map(({ play, premiere }) => ({ ...play, premiere }));
 }

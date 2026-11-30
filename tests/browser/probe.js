@@ -53,6 +53,7 @@ function finish() {
     choice: document.getElementById("unit").value,
     problem: document.getElementById("problem").hidden ? null : text("#problem"),
     empty: text(".empty"),
+    heading: text(".section-title"),
     updated: text("#updated"),
     cards: cards().length,
     origins: [...new Set(performance.getEntriesByType("resource").map((entry) => new URL(entry.name).origin))],
@@ -63,6 +64,7 @@ function finish() {
   report.forecasts = cards().map((card) => ({
     title: card.querySelector(".play-title").textContent,
     unit: card.querySelector(".play-unit").textContent,
+    price: card.querySelector(".play-price")?.textContent ?? null,
     sale: card.querySelector(".play-stock").textContent,
   }));
 

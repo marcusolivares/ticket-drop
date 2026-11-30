@@ -106,6 +106,6 @@ Every push runs the tests and then deploys.
 - **The list is incomplete.** *Em Cartaz* mostly covers the capital and Grande SP, and in one check only about half of the API's ticketed plays were in it. The November 2026 edition had no forecasts for the interior or the coast.
 - **There are no prices or ticket counts from the API**, only the prices the booklet prints.
 - **Plays leave the list once their forecast sale time passes**, even if they haven't premiered yet.
-- **Free plays don't appear.**
+- **Free plays only appear when the booklet has no sales to forecast.** The page then lists the free premieres in the next 30 days instead, marked as free.
 - **New editions need the maintainer** to run the command and push.
 - **There are no calendar feeds.** Calendar apps need a file at a fixed address, which this version doesn't produce.

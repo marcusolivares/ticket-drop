@@ -5,7 +5,7 @@
 // in booklet.json, next to the page. The forecasts are worked out here, so a sale
 // that has opened leaves the page without waiting for a new edition.
 
-import { buildEstimates } from "./booklet.js";
+import { buildEstimates, buildFreePremieres } from "./booklet.js";
 import { addDays, saoPauloDay, saoPauloMoment } from "./plays.js";
 
 export const WINDOW_DAYS = 30;
@@ -19,18 +19,20 @@ export function compareDrops(a, b) {
   return compareText(a.online_sale_start, b.online_sale_start) || compareText(a.unit, b.unit) || compareText(a.title, b.title);
 }
 
+function span(booklet, now, days) {
+  const today = saoPauloDay(now);
+  return { entries: booklet.entries, edition: booklet.edition, bookletUrl: booklet.url, today, end: addDays(today, days) };
+}
+
 /** Return the sales still to open for plays in the next `days` days, soonest first. */
 export function forecastsFrom(booklet, now = new Date(), days = WINDOW_DAYS) {
-  const today = saoPauloDay(now);
-  const drops = buildEstimates({
-    entries: booklet.entries,
-    edition: booklet.edition,
-    bookletUrl: booklet.url,
-    moment: saoPauloMoment(now),
-    today,
-    end: addDays(today, days),
-  });
-  return drops.sort(compareDrops);
+  return buildEstimates({ ...span(booklet, now, days), moment: saoPauloMoment(now) }).sort(compareDrops);
+}
+
+/** Return the free plays premiering in the next `days` days, soonest first. */
+export function freePremieresFrom(booklet, now = new Date(), days = WINDOW_DAYS) {
+  const compare = (a, b) => compareText(a.premiere, b.premiere) || compareText(a.unit, b.unit) || compareText(a.title, b.title);
+  return buildFreePremieres(span(booklet, now, days)).sort(compare);
 }
 
 /** Whether the booklet is from a month that has already ended in São Paulo. */

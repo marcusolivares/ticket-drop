@@ -1,10 +1,12 @@
 // The page: everything the visitor sees. Text from Sesc only reaches the page as text nodes.
 
-import { forecastsFrom, isOutdated, loadBooklet } from "./load.js";
+import { forecastsFrom, freePremieresFrom, isOutdated, loadBooklet } from "./load.js";
 import { SITE_URL } from "./plays.js";
 import { REGIONS, UNITS } from "./regions.js";
 
 let drops = [];
+// Free plays are only listed when the current booklet has no sales to forecast.
+let freePlays = [];
 let edition = null;
 // "loading", "done" or "failed".
 let status = "loading";
@@ -123,6 +125,21 @@ function playRow({ drop }) {
   );
 }
 
+function freeRow(play) {
+  return el("article", { class: "play" },
+    el("div", null,
+      el("h4", { class: "play-title" }, link(play.url, play.title)),
+      el("p", { class: "play-unit" }, play.unit),
+      el("p", { class: "play-dates" }, play.schedule),
+    ),
+    el("div", { class: "play-deal" },
+      el("p", { class: "play-price" }, "Grátis"),
+      el("p", { class: "play-stock" }, `Estreia: ${shortDate(play.premiere)} · `, link(play.confirm_url, "Confirme no Sesc")),
+      link(play.url, "Ver no livreto", { class: "play-action" }),
+    ),
+  );
+}
+
 function renderNext(views) {
   const [label, moment, detail] = nextOpeningText(views.filter((view) => !view.hasPassed));
   const next = $("next");
@@ -157,9 +174,27 @@ function emptyMessage(query, choice) {
   return `${found} Experimente outra região.`;
 }
 
+const hasNoSales = () => status === "done" && !drops.length && !isOutdated(edition);
+
+// The booklet has nothing to forecast, so point to its free premieres instead.
+function renderFree(results, query, choice) {
+  results.append(el("p", { class: "empty" }, `Nenhuma venda de ingressos prevista no livreto de ${monthName(edition)}.`));
+  const plays = freePlays.filter((play) => matchesFilters({ drop: play }, query, choice));
+  if (!plays.length) return;
+  results.append(
+    el("h2", { class: "section-title" }, `Estreias gratuitas (${number(plays.length)})`),
+    el("p", { class: "section-note" }, "Estas peças são gratuitas, então não há venda. Veja no Sesc se é preciso retirar ingresso."),
+    ...plays.map(freeRow),
+  );
+}
+
 function renderResults(views, query, choice) {
   const results = $("results");
   results.replaceChildren();
+  if (!views.length && hasNoSales()) {
+    renderFree(results, query, choice);
+    return;
+  }
   if (!views.length) {
     results.append(el("p", { class: "empty" }, emptyMessage(query, choice)));
     return;
@@ -231,6 +266,7 @@ render();
 loadBooklet()
   .then((booklet) => {
     drops = forecastsFrom(booklet);
+    freePlays = freePremieresFrom(booklet);
     edition = booklet.edition;
     status = "done";
   })

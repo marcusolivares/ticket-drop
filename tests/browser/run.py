@@ -217,6 +217,27 @@ def test_forecasts(browser, site_origin):
     check('no note about problems', visit.get('problem'), None)
 
 
+FREE_PREMIERES = [
+    ('Dúvida', 'Ipiranga', 'Grátis', 'Estreia: 17 nov · Confirme no Sesc'),
+    ('Stênio Gardel e Silvero Pereira Leem “A Palavra que Resta”', '24 de Maio', 'Grátis', 'Estreia: 18 nov · Confirme no Sesc'),
+    ('Hoje Tem Festa no Céu', '24 de Maio', 'Grátis', 'Estreia: 20 nov · Confirme no Sesc'),
+    ('Meus Cabelos de Baobá', 'Interlagos', 'Grátis', 'Estreia: 22 nov · Confirme no Sesc'),
+    ('AnonimATO', 'Casa Verde', 'Grátis', 'Estreia: 28 nov · Confirme no Sesc'),
+    ('Floresta em Pé', 'Santo Amaro', 'Grátis', 'Estreia: 29 nov · Confirme no Sesc'),
+]
+
+
+def test_no_sales(browser, site_origin):
+    scenario('Every sale in the booklet has opened: lists its free premieres')
+    visit = browser.visit(at='2026-11-17T18:00:00-03:00')
+    check_healthy(visit, site_origin)
+    check('next opening', visit.get('hero'), 'Próxima abertura (previsão)Nenhuma previstaAs previsões vêm do livreto Em Cartaz, que sai uma vez por mês.')
+    check('message', visit.get('empty'), 'Nenhuma venda de ingressos prevista no livreto de novembro.')
+    check('heading', visit.get('heading'), 'Estreias gratuitas (6)')
+    check('free premieres', [(row['title'], row['unit'], row['price'], row['sale']) for row in visit.get('forecasts', [])], FREE_PREMIERES)
+    check('no note about problems', visit.get('problem'), None)
+
+
 def test_problems(browser, site_origin):
     scenario('December, still with the November booklet: says so')
     visit = browser.visit(at='2026-12-02T12:00:00-03:00')
@@ -247,6 +268,7 @@ def main():
         browser = Browser(chrome, work, site_origin)
         try:
             test_forecasts(browser, site_origin)
+            test_no_sales(browser, site_origin)
             test_problems(browser, site_origin)
             if args.screenshots:
                 scenario('Screenshots')
