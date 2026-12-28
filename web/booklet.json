@@ -1,163 +1,135 @@
 {
-  "url": "https://www.sescsp.org.br/wp-content/uploads/2026/11/V11_Em-Cartaz_2026_dezembro_13-web.pdf",
+  "url": "https://www.sescsp.org.br/wp-content/uploads/2026/12/V10_Em-Cartaz_2027_JAN-WEB-2.pdf",
   "edition": [
-    12,
-    2026
+    1,
+    2027
   ],
   "entries": [
     {
-      "unit": "AVENIDA PAULISTA",
-      "title": "Interior",
+      "unit": "24 DE MAIO",
+      "title": "Tô Fraco, Tô Fraco",
       "isMain": true,
-      "schedule": "Até 13/12. Quintas a sábados, 20h. Domingos, 18h. R$60 R$30 R$18",
-      "page": 19
+      "schedule": "Dias 9 e 10/1. Sábado e domingo, 16h. GRÁTIS. (Dia 9/1).",
+      "page": 32
+    },
+    {
+      "unit": "24 DE MAIO",
+      "title": "A Ventania que Levou a Minha Casa",
+      "isMain": true,
+      "schedule": "De 15 a 17/1. Sexta a domingo, 17h. R$40 R$20 R$12 (Dia 9/1)",
+      "page": 32
     },
     {
       "unit": "BELENZINHO",
-      "title": "A Terra Prometida",
+      "title": "Um Pássaro Não é uma Pedra (RJ)",
       "isMain": true,
-      "schedule": "De 26/11 a 13/12. Quintas a sábados, 19h. Domingos, 18h30. R$50 R$25 R$15",
-      "page": 19
+      "schedule": "De 14 a 31/1. Quintas a sábados, 21h. Domingos e feriado, 18h30. R$50 R$25 R$15",
+      "page": 32
     },
     {
-      "unit": "BELENZINHO",
-      "title": "O Céu de Durvalina",
+      "unit": "BOM RETIRO",
+      "title": "O Que Meu Peito Carrega Sobre Mim",
       "isMain": true,
-      "schedule": "Até 13/12. Sextas e sábados, 21h. Domingos, 17h. R$50 R$25 R$15",
-      "page": 20
+      "schedule": "De 15/1 a 7/3. Sextas e sábados, 20h. Domingos, 18h. Dia 25/1. Segunda, 18h. Dias 26/2 e 5/3. Sextas, 15h. Exceto dias 5, 6 e 7/2. R$60 R$30 R$18",
+      "page": 32
     },
     {
-      "unit": "CONSOLAÇÃO",
-      "title": "Cão",
+      "unit": "CAMPO LIMPO",
+      "title": "O Bocejo da Serpente",
       "isMain": true,
-      "schedule": "Até 13/12. Quintas e sábados, 20h. Sextas, 15h. Domingos, 18h. R$80 R$40 R$24 (dia 27/11)",
-      "page": 20
+      "schedule": "Dias 6 e 7/1. Quarta e quinta, 16h. Ingressos on-line e presenciais 1h antes. GRÁTIS.",
+      "page": 33
     },
     {
-      "unit": "INTERLAGOS",
-      "title": "Meu Vô Apolinário",
+      "unit": "CAMPO LIMPO",
+      "title": "Planeta Pelúcia",
       "isMain": true,
-      "schedule": "De 3 a 5/12. Quinta, 14h. Sexta, 10h. Sábado, 15h. Ingressos 1h antes. GRÁTIS.",
-      "page": 20
+      "schedule": "Dias 13 e 14/1. Quarta e quinta, 16h. Ingressos on-line e presenciais 1h antes. GRÁTIS.",
+      "page": 33
     },
     {
-      "unit": "INTERLAGOS",
-      "title": "Antes Que Galo Cante",
+      "unit": "CAMPO LIMPO",
+      "title": "Algorikì: E se Você Saísse?",
       "isMain": true,
-      "schedule": "Dias 20 e 27/12. Domingos, 15h. GRÁTIS.",
-      "page": 20
-    },
-    {
-      "unit": "IPIRANGA",
-      "title": "Surda",
-      "isMain": true,
-      "schedule": "Até 13/12. Quintas a sábados, 20h. Sextas e domingos, 18h. Sessão extra dia 28/11. Sábado, 15h. Sessões gratuitas nos dias 5 e 6/12. R$60 R$30 R$18",
-      "page": 20
+      "schedule": "Dias 20 e 21/1. Quarta e quinta, 16h. Ingressos on-line e presenciais 1h antes. GRÁTIS.",
+      "page": 33
     },
     {
       "unit": "IPIRANGA",
-      "title": "Peça para os Homens",
+      "title": "NÓ",
       "isMain": true,
-      "schedule": "Até 13/12. Sábados e domingos, 18h30. Sextas, 21h. Dia 5/12. Sábado, 17h. R$50 R$25 R$15",
-      "page": 21
+      "schedule": "De 15/1 a 14/2. Sextas, 21h. Sábados e domingos, 18h30. Exceto dias 5, 6 e 7/2. R$50 R$25 R$15",
+      "page": 33
     },
     {
       "unit": "PINHEIROS",
-      "title": "Teatro-baile Conta Missa do Vaqueiro",
+      "title": "Legítima Defesa",
       "isMain": true,
-      "schedule": "Dia 13/12. Domingo, 16h. GRÁTIS.",
-      "page": 21
+      "schedule": "De 7 a 16/1. Quintas a sábados, 20h30. R$50 R$25 R$15",
+      "page": 33
     },
     {
       "unit": "PINHEIROS",
-      "title": "Amores de Lorca",
+      "title": "Cacto Lá e Cacto Cá",
       "isMain": true,
-      "schedule": "Até 19/12. Quintas a sábados, 20h30. Dias 4 e 11/12. Sextas, 16h e 20h30. R$50 R$25 R$15 (dias 4 e 5/12)",
-      "page": 21
+      "schedule": "Dia 10/1. Domingo, 16h. GRÁTIS.",
+      "page": 33
+    },
+    {
+      "unit": "PINHEIROS",
+      "title": "A Luta",
+      "isMain": true,
+      "schedule": "Dias 16 e 17/1. Sábado e domingo, 16h. GRÁTIS.",
+      "page": 33
+    },
+    {
+      "unit": "PINHEIROS",
+      "title": "Cabeça de Boi",
+      "isMain": true,
+      "schedule": "De 21/1 a 27/2. Quintas a sábados, 20h30. Exceto dia 6/2. Dia 12/2. Sexta, 16h. R$50 R$25 R$15 (Dias 12 e 13/2).",
+      "page": 33
     },
     {
       "unit": "POMPEIA",
-      "title": "Reality Show",
+      "title": "Elefanteatro",
       "isMain": true,
-      "schedule": "Até 13/12. Quintas a sábados, 20h. Domingos, 18h. Dias 4 e 11/12. Sextas, 16h. R$70 R$35 R$21 (às sextas).",
-      "page": 21
-    },
-    {
-      "unit": "POMPEIA",
-      "title": "O Porco",
-      "isMain": true,
-      "schedule": "De 25/11 a 4/12. Quartas a sextas, 19h30. Dia 3/12. Quinta, 15h30. R$50 R$25 R$15",
-      "page": 21
-    },
-    {
-      "unit": "POMPEIA",
-      "title": "Enquanto Trabalhamos: Leitura para Tio Vânia",
-      "isMain": true,
-      "schedule": "Dia 11/12. Sexta, 19h. GRÁTIS.",
-      "page": 21
+      "schedule": "De 14 a 17/1. Quinta a domingo, 16h30. GRÁTIS.",
+      "page": 33
     },
     {
       "unit": "SANTANA",
-      "title": "Depois do Silêncio",
+      "title": "Pequeno Manual Antirracista",
       "isMain": true,
-      "schedule": "Dias 4 e 5/12. Sexta e sábado, 20h. R$60 R$30 R$18",
-      "page": 21
+      "schedule": "De 15 a 17/1. Sexta, 15h e 20h. Sábado, 20h. Domingo, 18h. R$60 R$30 R$18 (dias 16 e 17/1).",
+      "page": 34
     },
     {
       "unit": "SANTO AMARO",
-      "title": "Fôlego",
+      "title": "A Chave do Labirinto",
       "isMain": true,
-      "schedule": "Até 13/12. Sextas e sábados, 20h. Domingos, 18h. Dia 4/12. Sexta, 15h. R$70 R$35 R$21",
-      "page": 21
+      "schedule": "De 10 a 31/1. Domingos e feriado, 17h. GRÁTIS.",
+      "page": 34
     },
     {
-      "unit": "SANTO AMARO",
-      "title": "PRISMA: Eu Sou Assim",
+      "unit": "SÃO BENTO",
+      "title": "Mar de Memórias",
       "isMain": true,
-      "schedule": "Dia 5/12. Sábado, 17h. GRÁTIS.",
-      "page": 21
-    },
-    {
-      "unit": "SANTO AMARO",
-      "title": "A Menina Onça",
-      "isMain": true,
-      "schedule": "Dia 6/12. Domingo, 16h. GRÁTIS.",
-      "page": 21
-    },
-    {
-      "unit": "SANTO AMARO",
-      "title": "Auto de Natal",
-      "isMain": true,
-      "schedule": "Dia 13/12. Domingo, 17h. GRÁTIS.",
-      "page": 22
-    },
-    {
-      "unit": "SANTO ANDRÉ",
-      "title": "Piolin",
-      "isMain": true,
-      "schedule": "De 6 a 20/12. Domingos, 16h. GRÁTIS.",
-      "page": 22
-    },
-    {
-      "unit": "SANTO ANDRÉ",
-      "title": "O Grande Perigo",
-      "isMain": true,
-      "schedule": "Dia 12/12. Sábado, 16h. GRÁTIS.",
-      "page": 22
-    },
-    {
-      "unit": "SANTO ANDRÉ",
-      "title": "Mamulengo na Folia",
-      "isMain": true,
-      "schedule": "Dia 19/12. Sábado, 16h. GRÁTIS.",
-      "page": 22
+      "schedule": "Dias 22 e 29/1. Sextas, 14h. GRÁTIS.",
+      "page": 34
     },
     {
       "unit": "VILA MARIANA",
-      "title": "A Avó Inventada",
+      "title": "Grão",
       "isMain": true,
-      "schedule": "Até 5/12. Quinta a sábado, 20h30. Exceto dia 26/11. Dia 28/11. Sábado, 18h30. R$50 R$25 R$15 (dias 27 e 28/11) (dias 27 e 28/11 e 3 a 5/12)",
-      "page": 22
+      "schedule": "Dias 22 e 23/1. Sexta, 20h. Sábado, 15h. GRÁTIS.",
+      "page": 34
+    },
+    {
+      "unit": "VILA MARIANA",
+      "title": "Sim [Gosto do que Acontece]",
+      "isMain": true,
+      "schedule": "De 23/1 a 28/2. Quintas a sábados, 20h. Domingos, 18h. Exceto de 4 a 7/2. Dia 25/1. Segunda, 18h. Dia 24/2. Quarta, 15h. R$60 R$30 R$18 (dias 20 e 21/2).",
+      "page": 34
     }
   ]
 }
