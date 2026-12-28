@@ -170,6 +170,10 @@ describe("firstDate", () => {
   test("a December edition rolls into January", () => {
     assert.equal(firstDate("Dia 8/1.", [12, 2026]), "2027-01-08");
   });
+
+  test("a January edition reaches back into December", () => {
+    assert.equal(firstDate("De 30/12 a 10/1.", [1, 2027]), "2026-12-30");
+  });
 });
 
 describe("parsePrice", () => {

@@ -144,8 +144,8 @@ export function firstDate(schedule, edition) {
   if (!found.length) return null;
   const [, day, month] = found.sort((a, b) => a[0] - b[0] || a[1] - b[1])[0];
   const [editionMonth, editionYear] = edition;
-  // A December edition can list January dates.
-  const year = month < editionMonth - 6 ? editionYear + 1 : editionYear;
+  // A December edition can list January dates, and a January edition December ones.
+  const year = month < editionMonth - 6 ? editionYear + 1 : month > editionMonth + 6 ? editionYear - 1 : editionYear;
   const date = new Date(Date.UTC(year, month - 1, day));
   if (date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return null;
   return date.toISOString().slice(0, 10);
