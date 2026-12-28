@@ -82,14 +82,26 @@ export function textRuns(words) {
   return runs;
 }
 
-/** Return the [month, year] printed in the page headers. */
+/**
+ * Return the [month, year] printed in most page headers.
+ *
+ * Some pages keep the previous edition's header too: January 2027's first pages
+ * also say December 2026.
+ */
 export function findEdition(runs) {
+  const counts = new Map();
   for (const { text } of runs) {
-    const match = /EM CARTAZ \| (\S+) (\d{4})/.exec(text);
-    const month = match && MONTHS.indexOf(normalize(match[1]));
-    if (match && month >= 0) return [month + 1, Number(match[2])];
+    for (const match of text.matchAll(/EM CARTAZ \| (\S+) (\d{4})/g)) {
+      const month = MONTHS.indexOf(normalize(match[1]));
+      if (month < 0) continue;
+      const key = Number(match[2]) * 12 + month;
+      counts.set(key, (counts.get(key) ?? 0) + 1);
+    }
   }
-  throw new BookletError("no edition header found");
+  if (!counts.size) throw new BookletError("no edition header found");
+  // On a tie, the later edition.
+  const [key] = [...counts].sort(([a, countA], [b, countB]) => countB - countA || b - a)[0];
+  return [(key % 12) + 1, Math.floor(key / 12)];
 }
 
 /** Return the entries of the theatre section, in reading order. */

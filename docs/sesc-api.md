@@ -144,6 +144,7 @@ Things to watch for:
 
 - **Captions look like titles.** A caption is a title-styled line followed by a `Regular` 10 line. Treat it as a title and it takes the dates of the play it interrupts.
 - **Sidebars can break sections.** The "Artes Cênicas à Tarde" box has a heading styled like a section's, and its text is styled like a schedule. In August, October and January it sat partway through the theatre section, sometimes between a play and its dates, and theatre went on after it until `DANÇA`. Read as a section, it hid 17 plays in August and 13 in October.
+- **Headers can name the previous edition too.** January 2027's pages 4 to 10 say both `DEZEMBRO 2026` and `JANEIRO 2027`, so the edition is the one most headers name.
 - **Plays in a series may have no price of their own,** and share the series heading's.
 - **Printed dates can be wrong.** The November edition has *Farinha com Açúcar* from Nov 26, while the API has sessions from Nov 20.
 

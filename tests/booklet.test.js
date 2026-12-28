@@ -121,6 +121,18 @@ describe("findEdition", () => {
     assert.deepEqual(findEdition(textRuns(wordsOf("EM CARTAZ | MARÇO 2027", "Medium", 6))), [3, 2027]);
   });
 
+  test("takes the edition most headers name", () => {
+    // A real case: January 2027's first pages kept December's header too.
+    const header = (text) => [...wordsOf(text, "Medium", 6), ...section("4")];
+    const runs = textRuns([header("EM CARTAZ | DEZEMBRO 2026"), header("EM CARTAZ | JANEIRO 2027"), header("EM CARTAZ | JANEIRO 2027")].flat());
+    assert.deepEqual(findEdition(runs), [1, 2027]);
+  });
+
+  test("takes the later edition on a tie", () => {
+    const runs = textRuns([...wordsOf("EM CARTAZ | DEZEMBRO 2026", "Medium", 6), ...section("4"), ...wordsOf("EM CARTAZ | JANEIRO 2027", "Medium", 6)]);
+    assert.deepEqual(findEdition(runs), [1, 2027]);
+  });
+
   test("fails without a header", () => {
     assert.throws(() => findEdition(textRuns(wordsOf("Outra coisa", "Medium", 6))), BookletError);
   });
