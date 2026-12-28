@@ -129,7 +129,7 @@ Sizes vary a lot: the August, October and November 2026 editions were 22.4, 16.5
 
 ### Reading *Em Cartaz*
 
-The PDF's plain text is noisy, with page headers and photo captions mixed in. Fonts are the reliable signal. These held across the August, October and November 2026 editions, though the font names' prefixes change, so match the part after the `+`:
+The PDF's plain text is noisy, with page headers and photo captions mixed in. Fonts are the reliable signal. These held across the August, October and November 2026 and January 2027 editions, though the font names' prefixes change, so match the part after the `+`:
 
 | Font | Size | Text |
 |---|---|---|
@@ -143,13 +143,13 @@ The PDF's plain text is noisy, with page headers and photo captions mixed in. Fo
 Things to watch for:
 
 - **Captions look like titles.** A caption is a title-styled line followed by a `Regular` 10 line. Treat it as a title and it takes the dates of the play it interrupts.
-- **Sidebars can break sections.** "Artes Cênicas à Tarde" sits inside the dance section, so reading it as a theatre section pulls in dance pieces.
+- **Sidebars can break sections.** The "Artes Cênicas à Tarde" box has a heading styled like a section's, and its text is styled like a schedule. In August, October and January it sat partway through the theatre section, sometimes between a play and its dates, and theatre went on after it until `DANÇA`. Read as a section, it hid 17 plays in August and 13 in October.
 - **Plays in a series may have no price of their own,** and share the series heading's.
 - **Printed dates can be wrong.** The November edition has *Farinha com Açúcar* from Nov 26, while the API has sessions from Nov 20.
 
 ### Reading it with `pdf.js`
 
-Against the earlier Python parser (commit `e477a43`), which uses `pdfplumber`, the entries matched on 126 of 126 across those three editions. Two things took care:
+Against the earlier Python parser (commit `e477a43`), which uses `pdfplumber`, the entries matched on 126 of 126 across those three editions. Both missed the plays after the sidebar, which were found later. Two things took care:
 
 - **Age badges are merged into nearby text.** `A12` and `AL` are printed at size 6 inside schedules at 8.5. `pdf.js` merges text in the same font on a line and reports only the first size, so `25/10. A14` looks entirely normal and `A14 GRÁTIS.` looks entirely small. Treated naively, the second one hides that a play is free.
 - **Real font names come late.** They're only available from `page.commonObjs` after `page.getOperatorList()`, which processes the page's images too. So do that for as few pages as possible, and open the document with `fontExtraProperties: true`.

@@ -93,6 +93,23 @@ describe("parseEntries", () => {
     assert.equal(entries[0].title, "Os Amores de Lorca, ou o Amor");
   });
 
+  test("a sidebar doesn't end the section, and its text is no schedule", () => {
+    // A real case: in January 2027, this sidebar came between Elefanteatro and its dates.
+    const entries = entriesFrom(
+      section("TEATRO"), unit("POMPEIA"), title("Elefanteatro", 33), description("Um enorme elefante"),
+      section("ARTES CÊNICAS À TARDE", 33), schedule("O Sesc São Paulo amplia sua oferta, de 15h a 17h.", 33),
+      wordsOf("SHOWS E ESPETÁCULOS", "SemiBold", 8, 33), section("33", 33),
+      description("que Mexe.", 34), schedule("De 14 a 17/1.", 34), unit("SANTANA", 34), title("Pequeno Manual", 34),
+      section("DANÇA", 34), title("BOCA", 34),
+    );
+    assert.deepEqual(entries.map((e) => [e.title, e.schedule]), [["Elefanteatro", "De 14 a 17/1."], ["Pequeno Manual", ""]]);
+  });
+
+  test("a sidebar in another section doesn't start the theatre's", () => {
+    const entries = entriesFrom(section("DANÇA"), unit("POMPEIA"), title("Uma Dança"), section("ARTES CÊNICAS À TARDE"), schedule("Texto."), title("Outra Dança"));
+    assert.deepEqual(entries, []);
+  });
+
   test("marks sub-titles", () => {
     const entries = entriesFrom(section("TEATRO"), unit("POMPEIA"), subTitle("Do Ventre à Cabeça"));
     assert.equal(entries[0].isMain, false);

@@ -24,8 +24,11 @@ const SCHEDULE_STYLE = "SemiBold|8.5";
 const CAPTION_STYLE = "Regular|10";
 
 const THEATRE_SECTION = "TEATRO";
+// Boxes with a section-styled heading, which sit inside a section without ending it.
+// Their text is styled like a schedule.
+const SIDEBARS = new Set(["artes cenicas a tarde"]);
 const SALE_TIME = "17:00";
-// Far fewer entries than the 36 to 50 seen so far means the layout has changed.
+// Far fewer entries than the 18 to 53 seen so far means the layout has changed.
 export const MIN_ENTRIES = 10;
 const MONTHS = [
   "janeiro", "fevereiro", "marco", "abril", "maio", "junho",
@@ -93,13 +96,17 @@ export function findEdition(runs) {
 export function parseEntries(runs) {
   const entries = [];
   let section = null;
+  let inSidebar = false;
   let unit = null;
   runs.forEach(({ page, style, text }, index) => {
+    // A sidebar's text ends at the first run in another style.
+    if (style !== SCHEDULE_STYLE) inSidebar = false;
     if (style === SECTION_STYLE) {
       // Page numbers share this style, so ignore anything that's only digits.
       const heading = text.replace(/\d+/g, "").trim();
-      if (heading) section = heading;
-    } else if (section !== THEATRE_SECTION) {
+      if (SIDEBARS.has(normalize(heading))) inSidebar = true;
+      else if (heading) section = heading;
+    } else if (inSidebar || section !== THEATRE_SECTION) {
       // Not the part of the booklet this reads.
     } else if (style === UNIT_STYLE) {
       unit = text;
